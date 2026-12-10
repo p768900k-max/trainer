@@ -1,4 +1,4 @@
-  .bg-glow::before, .bg-glow::after { content: ""; position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(80px); opacity: 0.4; animation: float 20s infinite ease-in-out alternate; }<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -7,268 +7,301 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#000000">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.svg">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgcng9IjQwIiBmaWxsPSIjMDAwIiAvPjx0ZXh0IHg9Ijk2IiB5PSIxMjAiIGZvbnQtc2l6ZT0iODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiPtCvPC90ZXh0Pjwvc3ZnPg==">
 <style>
   :root {
-    --bg-base: #000000; --glass-bg: rgba(28, 28, 30, 0.65); --glass-bg-hover: rgba(44, 44, 46, 0.8);
-    --glass-border: rgba(255, 255, 255, 0.12); --text-main: #ffffff; --text-muted: #8e8e93;
-    --accent: #0a84ff; --accent-glow: rgba(10, 132, 255, 0.4); --accent-gradient: linear-gradient(135deg, #0a84ff, #5e5ce6);
-    --success: #30d158; --success-bg: rgba(48, 209, 88, 0.15); --error: #ff453a; --error-bg: rgba(255, 69, 58, 0.15);
-    --warning: #ff9f0a; --warning-bg: rgba(255, 159, 10, 0.15);
-    --radius-lg: 24px; --radius-md: 16px; --radius-sm: 10px; --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --bg-base: #050505; --glass-bg: rgba(30, 30, 30, 0.7); --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #ffffff; --text-muted: #8e8e93;
+    --accent: #0a84ff; --accent-glow: rgba(10, 132, 255, 0.5); --accent-btn: #1c88ff; --accent-btn-shadow: #0062cc;
+    --success: #30d158; --error: #ff453a; --error-bg: rgba(255, 69, 58, 0.15); --gold: #ffd700;
+    --gold-gradient: linear-gradient(135deg, #FFD700, #FFA500);
+    --radius-lg: 24px; --radius-md: 16px; --radius-pill: 50px; --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
   input { user-select: auto; }
-  html, body { overflow-x: hidden; max-width: 100vw; }
-  body { margin: 0; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; color: var(--text-main); background-color: var(--bg-base); min-height: 100vh; -webkit-font-smoothing: antialiased; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  html, body { overflow-x: hidden; max-width: 100vw; margin: 0; padding: 0; }
+  body { font: 16px/1.5 -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif; color: var(--text-main); background-color: var(--bg-base); min-height: 100vh; -webkit-font-smoothing: antialiased; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
   
   .bg-glow { position: fixed; inset: 0; z-index: -1; overflow: hidden; background: var(--bg-base); }
-  .bg-glow::before, .bg-glow::after { content: ""; position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(80px); opacity: 0.4; animation: float 20s infinite ease-in-out alternate; }
-  .bg-glow::before { top: -20vmax; left: -10vmax; background: radial-gradient(circle, rgba(10,132,255,0.6) 0%, transparent 70%); }
-  .bg-glow::after { bottom: -20vmax; right: -10vmax; background: radial-gradient(circle, rgba(94,92,230,0.5) 0%, transparent 70%); animation-delay: -10s; }
-  @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(10%, 10%) scale(1.1); } }
+  .bg-glow::before, .bg-glow::after { content: ""; position: absolute; width: 80vmax; height: 80vmax; border-radius: 50%; filter: blur(100px); opacity: 0.25; animation: float 25s infinite alternate ease-in-out; }
+  .bg-glow::before { top: -30vmax; left: -20vmax; background: radial-gradient(circle, #0a84ff 0%, transparent 60%); }
+  .bg-glow::after { bottom: -30vmax; right: -20vmax; background: radial-gradient(circle, #5e5ce6 0%, transparent 60%); animation-delay: -10s; }
+  @keyframes float { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(15%, 15%) scale(1.1); } }
   
-  .glass { background: var(--glass-bg); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid var(--glass-border); box-shadow: 0 10px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1); }
-  header { max-width: 900px; margin: 0 auto; padding: 30px 20px 15px; text-align: center; }
-  h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; margin: 0 0 8px; background: linear-gradient(to right, #fff, #a1a1a6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  header p { margin: 0; color: var(--text-muted); font-size: 14px; }
+  .glass { background: var(--glass-bg); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid var(--glass-border); box-shadow: 0 10px 40px rgba(0,0,0,0.5); border-radius: var(--radius-lg); }
+  header { max-width: 600px; margin: 0 auto; padding: 20px; display: flex; justify-content: center; gap: 16px; }
+  .stat-pill { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.08); padding: 8px 16px; border-radius: var(--radius-pill); font-weight: 700; font-size: 16px; border: 1px solid rgba(255,255,255,0.05); }
+  .stat-pill.fire { color: #ff9f0a; } .stat-pill.xp { color: var(--accent); }
+  .main-container { max-width: 600px; margin: 0 auto; padding: 0 20px 40px; }
   
-  .controls { max-width: 900px; margin: 0 auto; padding: 0 20px 20px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: center; }
-  .segmented-control { display: flex; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: 4px; gap: 4px; backdrop-filter: blur(10px); flex-wrap: wrap; justify-content: center; }
-  .segmented-control button { background: transparent; border: none; color: var(--text-muted); padding: 8px 16px; font: inherit; font-size: 14px; font-weight: 500; border-radius: 12px; cursor: pointer; transition: var(--transition); }
-  .segmented-control button:hover { color: #fff; }
-  .segmented-control button.active { background: var(--glass-bg-hover); color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.1); }
+  /* СУНДУК */
+  .chest-container { display: flex; align-items: center; gap: 12px; background: rgba(255,69,58,0.1); border: 2px solid rgba(255,69,58,0.3); border-radius: var(--radius-md); padding: 16px; margin-bottom: 24px; cursor: pointer; box-shadow: 0 0 15px rgba(255,69,58,0.2); transition: var(--transition); }
+  .chest-container:active { transform: scale(0.98); }
+  .chest-icon { font-size: 32px; } .chest-info { flex: 1; } .chest-title { font-weight: 800; font-size: 16px; color: #fff; }
+  .chest-desc { font-size: 13px; color: var(--error); } .chest-arrow { font-size: 20px; color: #fff; }
   
-  select { appearance: none; -webkit-appearance: none; background: rgba(255,255,255,0.05) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='8' viewBox='0 0 14 8'><path d='M1 1l6 6 6-6' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") no-repeat right 16px center; border: 1px solid var(--glass-border); color: #fff; padding: 10px 40px 10px 16px; font: inherit; font-size: 14px; border-radius: 14px; cursor: pointer; outline: none; transition: var(--transition); backdrop-filter: blur(10px); max-width: 100%; }
-  select option { background: #1c1c1e; color: #fff; }
+  /* КАРТА */
+  .section-header { background: var(--accent); color: #fff; padding: 12px 20px; border-radius: var(--radius-md); font-weight: 800; font-size: 18px; text-transform: uppercase; margin: 30px 0 20px; text-align: center; box-shadow: 0 4px 15px var(--accent-glow); }
+  .path-container { display: flex; flex-direction: column; align-items: center; gap: 16px; position: relative; }
+  .path-node { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; transition: var(--transition); margin: 10px 0; }
+  .path-node:nth-child(odd) { transform: translateX(-50px); } .path-node:nth-child(even) { transform: translateX(50px); }
+  .node-wrapper { position: relative; cursor: pointer; } .node-wrapper:active { transform: translateY(4px); }
+  .node-circle { width: 80px; height: 80px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 32px; background: #2c2c2e; border: 4px solid #3a3a3c; color: var(--text-muted); transition: var(--transition); box-shadow: 0 8px 0 #1a1a1c, 0 10px 20px rgba(0,0,0,0.4); }
+  .path-node.active .node-circle { background: var(--accent-btn); border-color: #5e5ce6; color: #fff; box-shadow: 0 8px 0 var(--accent-btn-shadow), 0 0 20px var(--accent-glow); transform: scale(1.1); }
+  .path-node.completed .node-circle { background: var(--gold-gradient); border-color: #b8860b; color: #fff; box-shadow: 0 8px 0 #8b6508, 0 0 20px rgba(255, 215, 0, 0.4); }
+  .path-node.locked .node-circle { opacity: 0.6; background: #1c1c1e; border: 4px dashed #3a3a3c; box-shadow: none; }
+  .path-node.boss .node-circle { background: linear-gradient(135deg, #ff2d55, #ff3b30); border-color: #8b0000; color: #fff; box-shadow: 0 8px 0 #550000, 0 0 20px rgba(255, 45, 85, 0.5); transform: scale(1.2); }
+  .crowns-badge { position: absolute; top: -10px; right: -10px; background: #000; border: 2px solid var(--gold); color: var(--gold); font-weight: 800; font-size: 14px; padding: 2px 8px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+  .node-title { margin-top: 12px; font-size: 14px; font-weight: 700; color: #fff; text-align: center; max-width: 120px; }
   
-  .layout { max-width: 900px; margin: 0 auto; padding: 0 16px 40px; display: grid; gap: 24px; grid-template-columns: 1fr; width: 100%; }
-  @media (min-width: 800px) { .layout { grid-template-columns: 1fr 300px; align-items: start; padding: 0 20px 40px; } }
+  /* КНОПКИ */
+  .btn { padding: 16px 24px; border-radius: var(--radius-md); border: none; color: #fff; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; width: 100%; margin-bottom: 16px; transition: transform 0.1s, box-shadow 0.1s; }
+  .btn.primary { background: var(--accent-btn); box-shadow: 0 6px 0 var(--accent-btn-shadow); }
+  .btn.primary:active { transform: translateY(6px); box-shadow: 0 0 0 var(--accent-btn-shadow); }
+  .btn.ghost { background: transparent; border: 2px solid var(--glass-border); box-shadow: none; color: var(--text-muted); }
   
-  .card { border-radius: var(--radius-lg); padding: 20px; animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; transform: translateY(20px); overflow-wrap: break-word; word-wrap: break-word; max-width: 100%; }
-  @media (min-width: 800px) { .card { padding: 24px; } }
-  @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
-  .card + .card { margin-top: 16px; }
+  /* МОДАЛКИ */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(10px); display: flex; align-items: flex-end; justify-content: center; z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  @media(min-width: 600px) { .modal-overlay { align-items: center; } }
+  .modal-overlay.active { opacity: 1; pointer-events: auto; }
+  .modal-content { width: 100%; max-width: 500px; padding: 30px 20px; border-radius: var(--radius-lg) var(--radius-lg) 0 0; transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+  @media(min-width: 600px) { .modal-content { border-radius: var(--radius-lg); transform: translateY(30px) scale(0.95); } }
+  .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
+  .level-btn { display: flex; align-items: center; gap: 16px; padding: 16px; background: rgba(255,255,255,0.05); border: 2px solid var(--glass-border); border-radius: var(--radius-md); margin-bottom: 12px; cursor: pointer; transition: var(--transition); width: 100%; text-align: left; }
+  .level-btn.active { border-color: var(--accent); background: rgba(10,132,255,0.1); }
+  .level-btn.disabled { opacity: 0.5; pointer-events: none; }
+  .level-icon { font-size: 32px; } .level-info { flex: 1; }
+  .level-title { font-weight: 800; font-size: 18px; margin-bottom: 4px; color: #fff; }
+  .level-desc { font-size: 13px; color: var(--text-muted); }
   
-  h2 { font-size: 20px; font-weight: 600; margin: 0 0 16px; letter-spacing: -0.3px; overflow-wrap: break-word; }
-  .theory-content { font-size: 15px; color: #d1d1d6; line-height: 1.6; overflow-wrap: break-word; }
-  .hook-block { background: rgba(255, 159, 10, 0.1); border-left: 4px solid var(--warning); padding: 16px 20px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0; margin-bottom: 24px; font-size: 15px; color: #fff; overflow-wrap: break-word; }
-  .chunk { background: rgba(255,255,255,0.03); border: 1px solid var(--glass-border); border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px; overflow-wrap: break-word; }
-  .chunk h3 { margin: 0 0 10px; font-size: 16px; color: #fff; display: flex; align-items: center; gap: 8px; }
-  .analogy { font-style: italic; color: var(--text-muted); border-left: 2px solid rgba(255,255,255,0.2); padding-left: 12px; margin: 12px 0; font-size: 14px; }
+  /* ТЕСТ */
+  .test-card { padding: 24px; margin-bottom: 20px; min-height: 400px; display: flex; flex-direction: column; }
+  .test-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+  .btn-close { background: none; border: none; color: var(--text-muted); font-size: 24px; cursor: pointer; padding: 0; }
+  .test-progress { flex: 1; height: 16px; background: rgba(0,0,0,0.3); border-radius: var(--radius-pill); overflow: hidden; }
+  .test-progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.4s ease; border-radius: var(--radius-pill); }
+  .crowns-mini { font-size: 20px; }
+  #test-question-container { flex: 1; }
+  h2 { font-size: 22px; font-weight: 800; margin: 0 0 24px; line-height: 1.3; }
+  .input-wrapper input { width: 100%; padding: 18px; border-radius: var(--radius-md); border: 2px solid var(--glass-border); background: rgba(0,0,0,0.3); color: #fff; font-size: 18px; font-weight: 500; transition: var(--transition); outline: none; }
+  .input-wrapper input:focus { border-color: var(--accent); }
   
-  /* Исправлено: убрано white-space: nowrap */
-  .highlight { color: #fff; background: rgba(10,132,255,0.2); padding: 2px 6px; border-radius: 6px; border: 1px solid rgba(10,132,255,0.3); font-weight: 500; overflow-wrap: break-word; white-space: normal; display: inline; }
+  /* НАЙДИ ОШИБКУ */
+  .words-wrapper { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .word-btn { background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); color: #fff; padding: 10px 16px; border-radius: var(--radius-md); font-size: 18px; font-weight: 500; cursor: pointer; transition: var(--transition); }
+  .word-btn:active { transform: scale(0.95); }
+  .word-btn.correct { background: var(--success); border-color: var(--success); color: #000; }
+  .word-btn.wrong { background: var(--error); border-color: var(--error); color: #fff; animation: shake 0.3s; }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
   
-  .check-question { margin-top: 24px; padding: 16px; background: var(--success-bg); border: 1px solid rgba(48,209,88,0.3); border-radius: var(--radius-md); color: var(--success); font-size: 15px; font-weight: 500; overflow-wrap: break-word; }
-  .btn { padding: 12px 24px; border-radius: var(--radius-md); border: 1px solid var(--glass-border); background: rgba(255,255,255,0.08); color: #fff; font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: var(--transition); display: inline-flex; align-items: center; gap: 8px; justify-content: center; }
-  .btn:hover { background: rgba(255,255,255,0.15); transform: translateY(-1px); }
-  .btn:active { transform: scale(0.97); }
-  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
-  .btn.primary { background: var(--accent-gradient); border: none; color: #fff; box-shadow: 0 4px 15px var(--accent-glow); }
-  .btn.primary:hover { box-shadow: 0 6px 20px var(--accent-glow); filter: brightness(1.1); }
-  
-  .input-wrapper { position: relative; margin-bottom: 16px; }
-  input[type=text] { width: 100%; padding: 16px 20px; border-radius: var(--radius-md); border: 1px solid var(--glass-border); background: rgba(0,0,0,0.3); color: #fff; font: inherit; font-size: 16px; transition: var(--transition); }
-  input[type=text]:focus { outline: none; border-color: var(--accent); background: rgba(0,0,0,0.5); box-shadow: 0 0 0 4px rgba(10,132,255,0.25); }
-  
-  .feedback { margin-top: 20px; padding: 16px 20px; border-radius: var(--radius-md); font-size: 15px; display: flex; gap: 12px; align-items: flex-start; animation: fadeIn 0.3s ease; border: 1px solid transparent; overflow-wrap: break-word; }
-  .fb-icon { font-size: 20px; line-height: 1; }
-  .feedback.ok { background: var(--success-bg); border-color: rgba(48,209,88,0.3); color: #30d158; }
-  .feedback.err { background: var(--error-bg); border-color: rgba(255,69,58,0.3); color: #ff453a; }
-  .feedback.warn { background: var(--warning-bg); border-color: rgba(255,159,10,0.3); color: #ff9f0a; }
-  
-  .flashcard { display: flex; flex-direction: column; gap: 16px; }
-  .fc-question { font-size: 18px; font-weight: 500; margin: 0; overflow-wrap: break-word; }
-  .fc-answer { display: none; padding-top: 16px; border-top: 1px solid var(--glass-border); animation: fadeIn 0.4s ease; }
-  .fc-answer.show { display: block; }
-  .fc-answer b { color: var(--accent); font-size: 18px; overflow-wrap: break-word; }
-  .progress-wrap { margin: 16px 0 24px; }
-  .progress-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; }
-  .progress-fill { height: 100%; width: 0; background: var(--accent-gradient); border-radius: 99px; transition: width 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); box-shadow: 0 0 10px var(--accent-glow); }
-  
-  aside { position: sticky; top: 24px; }
-  .assistant-title { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 12px; font-weight: 600; }
-  #helperText { font-size: 15px; color: #d1d1d6; line-height: 1.6; overflow-wrap: break-word; }
-  .badge { display: inline-block; padding: 4px 10px; border-radius: 20px; background: rgba(255,255,255,0.1); font-size: 12px; font-weight: 500; margin-bottom: 12px; }
-  .stats-box { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--glass-border); }
-  .stat-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; }
-  .stat-val { font-weight: 600; color: #fff; }
-  .stat-val.good { color: var(--success); }
-  .stat-val.bad { color: var(--error); }
-  .btn-reset { background: transparent; border: none; color: var(--text-muted); font-size: 12px; cursor: pointer; text-decoration: underline; margin-top: 10px; display: block; width: 100%; text-align: center; transition: var(--transition); }
-  .btn-reset:hover { color: var(--error); }
+  .feedback { margin-top: 20px; padding: 16px; border-radius: var(--radius-md); display: none; font-weight: 600; }
+  .feedback.ok { display: block; background: rgba(48, 209, 88, 0.15); color: var(--success); border: 2px solid rgba(48, 209, 88, 0.3); }
+  .feedback.err { display: block; background: var(--error-bg); color: var(--error); border: 2px solid rgba(255, 69, 58, 0.3); }
+  .test-footer { margin-top: auto; padding-top: 24px; }
+  .success-content { text-align: center; padding: 40px 24px; }
+  .success-icon { font-size: 64px; margin-bottom: 16px; animation: bounce 0.6s; }
+  @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+  .reward-pill { display: inline-block; background: var(--gold-gradient); color: #000; font-weight: 900; font-size: 24px; padding: 8px 24px; border-radius: var(--radius-pill); margin-top: 16px; }
+  .theory-card { padding: 24px; margin-bottom: 24px; margin-top: 20px; }
+  .theory-block { font-size: 16px; line-height: 1.6; color: #d1d1d6; }
+  .hidden { display: none !important; }
+  .screen { display: none; } .screen.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 </style>
 </head>
 <body>
 <div class="bg-glow"></div>
-<header><h1>Тренажёр ОГЭ</h1><p>Морфологические нормы</p></header>
-<div class="controls">
-  <div class="segmented-control">
-    <button data-mode="theory" class="active">📖 Теория</button>
-    <button data-mode="learn">🗂 Карточки</button>
-    <button data-mode="test">🎯 Тест</button>
+
+<header>
+  <div class="stat-pill fire">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+    <span id="ui-streak">0</span>
   </div>
-  <select id="topicSelect"></select>
-</div>
-<div class="layout">
-  <main id="app"></main>
-  <aside class="glass card" style="animation-delay: 0.1s;">
-    <div class="assistant-title">Помощник</div>
-    <div id="helperText" style="margin-bottom: 20px;">Выбери тему и начнём.</div>
-    <div class="stats-box">
-      <div class="assistant-title" style="margin-bottom: 16px;">Твой прогресс</div>
-      <div class="stat-row"><span>Пройдено тестов:</span><span class="stat-val" id="stat-tests">0</span></div>
-      <div class="stat-row"><span>Всего верно:</span><span class="stat-val good" id="stat-right">0</span></div>
-      <div class="stat-row"><span>Всего ошибок:</span><span class="stat-val bad" id="stat-wrong">0</span></div>
-      <button class="btn-reset" onclick="resetProgress()">Сбросить статистику</button>
+  <div class="stat-pill xp">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    <span id="ui-xp">0</span>
+  </div>
+</header>
+
+<div class="main-container">
+  <div id="screen-map" class="screen active">
+    <div id="chest-container" class="chest-container hidden" onclick="startChestTest()">
+      <div class="chest-icon">🧰</div>
+      <div class="chest-info">
+        <div class="chest-title">Сундук ошибок</div>
+        <div class="chest-desc">Слов для повторения: <b id="chest-count">0</b></div>
+      </div>
+      <div class="chest-arrow">→</div>
     </div>
-  </aside>
+    <div class="path-container" id="path-nodes"></div>
+  </div>
+
+  <div id="screen-theory" class="screen">
+    <div class="glass theory-card">
+      <h2 id="theory-title"></h2>
+      <div class="theory-block" id="theory-content"></div>
+    </div>
+    <button class="btn primary" onclick="openLevelSelect()">Перейти к практике</button>
+    <button class="btn ghost" onclick="showScreen('map')">Назад к карте</button>
+  </div>
+
+  <div id="screen-test" class="screen">
+    <div class="glass test-card">
+      <div class="test-header">
+        <button class="btn-close" onclick="confirmExit()">✕</button>
+        <div class="test-progress"><div class="test-progress-fill" id="test-progress-bar"></div></div>
+        <div class="crowns-mini" id="test-crowns-mini">👑</div>
+      </div>
+      
+      <div id="test-question-container">
+        <h2 id="test-question"></h2>
+        <div class="input-wrapper" id="input-wrapper">
+          <input type="text" id="test-input" placeholder="Напиши ответ…" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="words-wrapper hidden" id="words-wrapper"></div>
+        <div class="feedback" id="test-feedback"></div>
+      </div>
+
+      <div class="test-footer">
+        <button class="btn primary hidden" id="btn-check" onclick="checkInputAnswer()">Проверить</button>
+        <button class="btn primary hidden" id="btn-next" onclick="nextTestQuestion()">Продолжить</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="level-modal">
+  <div class="modal-content glass">
+    <h2 id="modal-topic-title" style="text-align:center; margin-bottom: 24px;">Тема</h2>
+    <div class="levels-container" id="levels-list"></div>
+    <button class="btn ghost" onclick="closeModal()" style="margin-top: 20px;">Отмена</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="success-modal">
+  <div class="modal-content glass success-content">
+    <div class="success-icon" id="success-icon">🎉</div>
+    <h2 id="success-title">Отлично!</h2>
+    <p id="success-desc" style="color: var(--text-muted); font-size: 18px; margin-bottom: 24px;"></p>
+    <div class="reward-pill">+<span id="success-xp">20</span> XP</div>
+    <button class="btn primary" onclick="closeSuccessModal()" style="margin-top: 24px;">Забрать награду</button>
+  </div>
 </div>
 
 <script>
-const TOPICS = {
-  mnozh_im: {
-    title: "Им. падеж мн. числа (-Ы/-И и -А/-Я)",
-    theory: `<div class="hook-block"><b>Зачем это нужно?</b><br>Представь, что ты пишешь важный документ или сдаешь экзамен. Ты пишешь «договорА» — и звучит вроде привычно. Но эксперт ставит ошибку! Почему? Потому что у слов есть своя «мода» на окончания. Сейчас разберемся, как не попасть в ловушку.</div><p>Давай по-простому: когда предметов становится много, они как бы «переодеваются». И у некоторых слов мужского рода есть два варианта «одежды»: строгая (с -Ы/-И) и широкая (с -А/-Я).</p><div class="chunk"><h3>1. «Старая гвардия» (окончания -Ы / -И)</h3><p>Это слова, которые пришли к нам из английского или связаны с техникой. Они консерваторы и не любят менять привычный строгий вид.</p><p><span class="highlight">Запомни: инженеры, тренеры, бухгалтеры, договоры (не договора!), слесари.</span></p><div class="analogy">Аналогия: как строгий английский джентльмен — всегда в костюме, никаких широких рубах.</div></div><div class="chunk"><h3>2. «Французский шик» (окончания -А / -Я)</h3><p>А эти слова пришли из французского. Это всякие важные профессии или начальники. Они любят пофорсить и носить широкие окончания.</p><p><span class="highlight">Запомни: директорА, профессорА, докторА, поварА, паспортА, катерА.</span></p><div class="analogy">Аналогия: как шеф-повар в колпаке — звучит гордо и широко.</div></div><div class="check-question"><b>Проверка понимания:</b> Если твой друг скажет «купил два паспортА», как ты объяснишь ему, почему это правильно, а «два договорА» — нет?</div>`,
-    cards: [
-      { q: "Им. п. мн. ч.: директор", a: ["директора"], hint: "«Французский шик», окончание -А.", explain: "Правильно: директора (не директоры)." },
-      { q: "Им. п. мн. ч.: доктор", a: ["доктора"], hint: "«Французский шик», окончание -А.", explain: "Правильно: доктора." },
-      { q: "Им. п. мн. ч.: профессор", a: ["профессора"], hint: "«Французский шик», окончание -А.", explain: "Правильно: профессора." },
-      { q: "Им. п. мн. ч.: повар", a: ["повара"], hint: "«Французский шик», окончание -А.", explain: "Правильно: повара." },
-      { q: "Им. п. мн. ч.: паспорт", a: ["паспорта"], hint: "«Французский шик», окончание -А.", explain: "Правильно: паспорта." },
-      { q: "Им. п. мн. ч.: катер", a: ["катера"], hint: "«Французский шик», окончание -А.", explain: "Правильно: катера." },
-      { q: "Им. п. мн. ч.: договор", a: ["договоры"], hint: "«Старая гвардия», окончание -Ы (не договора!).", explain: "Правильно: договоры." },
-      { q: "Им. п. мн. ч.: тренер", a: ["тренеры"], hint: "«Старая гвардия», окончание -Ы.", explain: "Правильно: тренеры (не тренера)." },
-      { q: "Им. п. мн. ч.: бухгалтер", a: ["бухгалтеры"], hint: "«Старая гвардия», окончание -Ы.", explain: "Правильно: бухгалтеры (не бухгалтера)." },
-      { q: "Им. п. мн. ч.: инженер", a: ["инженеры"], hint: "«Старая гвардия», окончание -Ы.", explain: "Правильно: инженеры." },
-      { q: "Им. п. мн. ч.: слесарь", a: ["слесари"], hint: "«Старая гвардия», окончание -И.", explain: "Правильно: слесари." },
-      { q: "Им. п. мн. ч.: инструктор", a: ["инструкторы"], hint: "«Старая гвардия», окончание -Ы.", explain: "Правильно: инструкторы." }
-    ]
-  },
-  mnozh_rod: {
-    title: "Род. падеж мн. числа (Чего нет?)",
-    theory: `<div class="hook-block"><b>Зачем это нужно?</b><br>В магазине ты просишь: «Дайте мне пять килограмм...». А чего? Помидор или помидоров? А дома ищешь вторую пару... Чего? Носков или носок? Это одна из самых коварных тем в ОГЭ. Сейчас мы разложим все по полочкам.</div><p>Здесь мы отвечаем на вопрос «Чего нет?» (Родительный падеж). И слова делятся на три типа характера: жадные, скромные и мягкие.</p><div class="chunk"><h3>1. «Жадные» (окончание -ОВ / -ЕВ)</h3><p>Это фрукты, овощи и единицы измерения. Они не хотят отдавать ни кусочка, поэтому отращивают себе хвостик -ОВ.</p><p><span class="highlight">Запомни: абрикосОВ, апельсинОВ, мандаринОВ, помидорОВ, гектарОВ, килограммОВ.</span></p></div><div class="chunk"><h3>2. «Скромные» (нулевое окончание)</h3><p>А вот обувь и парные предметы наоборот — они «сбрасывают» окончание и стоят голенькие.</p><p><span class="highlight">Запомни: пара туфель, чулок, сапог, ботинок, солдат, макарон, басен, вафель.</span></p><p style="color: var(--error); font-size: 14px; margin-top: 8px;">Внимание: мы говорим «пара туфель», но «пара НОСКОВ» (они забыли снять одежку!). И «пара САНДАЛИЙ».</p></div><div class="chunk"><h3>3. «Мягкие» (окончание -ЕЙ / -ИЙ)</h3><p>Слова с мягким знаком на конце обычно получают -ЕЙ.</p><p><span class="highlight">Запомни: свечЕЙ, кеглЕЙ, соленИЙ, побережИЙ.</span></p></div><div class="check-question"><b>Проверка понимания:</b> Объясни своими словами: почему мы говорим «купил пять килограммов яблок», но «купил пять килограммов помидоров»?</div>`,
-    cards: [
-      { q: "Род. п. мн. ч. (много...): абрикосы", a: ["абрикосов"], hint: "«Жадные», окончание -ОВ.", explain: "Правильно: абрикосов." },
-      { q: "Род. п. мн. ч. (много...): бананы", a: ["бананов"], hint: "«Жадные», окончание -ОВ.", explain: "Правильно: бананов." },
-      { q: "Род. п. мн. ч. (много...): гектары", a: ["гектаров"], hint: "«Жадные», окончание -ОВ.", explain: "Правильно: гектаров." },
-      { q: "Род. п. мн. ч. (много...): апельсины", a: ["апельсинов"], hint: "«Жадные», окончание -ОВ.", explain: "Правильно: апельсинов." },
-      { q: "Род. п. мн. ч. (много...): мандарины", a: ["мандаринов"], hint: "«Жадные», окончание -ОВ.", explain: "Правильно: мандаринов." },
-      { q: "Род. п. мн. ч. (много...): баклажаны", a: ["баклажанов"], hint: "«Жадные», окончание -ОВ.", explain: "Правильно: баклажанов." },
-      { q: "Род. п. мн. ч. (много...): килограммы", a: ["килограммов", "килограмм"], hint: "Допустимы оба варианта.", explain: "Правильно: килограммов (строгая норма) или килограмм (разговорный)." },
-      { q: "Род. п. мн. ч. (пара...): туфли", a: ["туфель"], hint: "«Скромные», нулевое окончание!", explain: "Правильно: туфель (не туфлей!)." },
-      { q: "Род. п. мн. ч. (пара...): чулки", a: ["чулок"], hint: "«Скромные», нулевое окончание.", explain: "Правильно: чулок." },
-      { q: "Род. п. мн. ч. (пара...): сапоги", a: ["сапог"], hint: "«Скромные», нулевое окончание.", explain: "Правильно: сапог." },
-      { q: "Род. п. мн. ч. (пара...): ботинки", a: ["ботинок"], hint: "«Скромные», нулевое окончание.", explain: "Правильно: ботинок." },
-      { q: "Род. п. мн. ч. (много...): макароны", a: ["макарон"], hint: "«Скромные», нулевое окончание.", explain: "Правильно: макарон." },
-      { q: "Род. п. мн. ч. (много...): блюдца", a: ["блюдец"], hint: "«Скромные», нулевое окончание.", explain: "Правильно: блюдец." },
-      { q: "Род. п. мн. ч. (много...): басни", a: ["басен"], hint: "«Скромные», нулевое окончание.", explain: "Правильно: басен." },
-      { q: "Род. п. мн. ч. (много...): башни", a: ["башен"], hint: "«Скромные», нулевое окончание.", explain: "Правильно: башен." },
-      { q: "Род. п. мн. ч. (много...): вафли", a: ["вафель"], hint: "«Скромные», нулевое окончание.", explain: "Правильно: вафель." },
-      { q: "Род. п. мн. ч. (пять...): сотни", a: ["сотен"], hint: "«Скромные», нулевое окончание.", explain: "Правильно: сотен." },
-      { q: "Род. п. мн. ч. (много...): соления", a: ["солений"], hint: "«Мягкие», окончание -ИЙ.", explain: "Правильно: солений." },
-      { q: "Род. п. мн. ч. (пара...): свечи", a: ["свечей"], hint: "«Мягкие», окончание -ЕЙ.", explain: "Правильно: свечей." },
-      { q: "Род. п. мн. ч. (пара...): кегли", a: ["кеглей"], hint: "«Мягкие», окончание -ЕЙ.", explain: "Правильно: кеглей." }
+// ==========================================
+// 1. ДАННЫЕ (Темы, теория и вопросы)
+// ==========================================
+const SECTIONS = [
+  {
+    id: "sec1",
+    title: "Раздел 1: Существительные",
+    topics: [
+      {
+        id: "mnozh_im",
+        title: "Им. падеж мн. числа",
+        icon: "📦",
+        theory: `<p>У существительных мужского рода во мн. числе есть два варианта окончаний: <b>-Ы/-И</b> и <b>-А/-Я</b>.</p><p>Запомни: инженеры, тренеры, бухгалтеры, договоры (не договора!), директора, профессора, доктора.</p>`,
+        cards: [
+          { type: "input", q: "Им. п. мн. ч.: директор", a: ["директора"], hint: "Окончание -А.", explain: "Правильно: директора." },
+          { type: "find_error", sentence: "На совещании выступили опытные инженера и директора.", errorWord: "инженера", hint: "Слово из «Старой гвардии» не любит окончание -А.", explain: "Правильно: инженеры." },
+          { type: "input", q: "Им. п. мн. ч.: договор", a: ["договоры"], hint: "Окончание -Ы.", explain: "Правильно: договоры." },
+          { type: "input", q: "Им. п. мн. ч.: профессор", a: ["профессора"], hint: "Окончание -А.", explain: "Правильно: профессора." },
+          { type: "find_error", sentence: "Вчера на поле вышли сразу два тракторы.", errorWord: "тракторы", hint: "Это слово любит широкое окончание -А.", explain: "Правильно: трактора." }
+        ]
+      },
+      {
+        id: "mnozh_rod",
+        title: "Род. падеж мн. числа",
+        icon: "🛒",
+        theory: `<p>Отвечаем на вопрос «Чего нет?».</p><p>Запомни: абрикосов (но яблок!), туфель (но носков!), свечей, сапог.</p>`,
+        cards: [
+          { type: "input", q: "Род. п. мн. ч.: абрикосы", a: ["абрикосов"], hint: "-ОВ.", explain: "Правильно: абрикосов." },
+          { type: "find_error", sentence: "Я купил в магазине пять килограмм яблок и пару туфлей.", errorWord: "туфлей", hint: "Это слово со «скромным» нулевым окончанием.", explain: "Правильно: туфель." },
+          { type: "input", q: "Род. п. мн. ч.: чулки", a: ["чулок"], hint: "Нулевое окончание.", explain: "Правильно: чулок." },
+          { type: "find_error", sentence: "В лесу мы собрали много спелых апельсин.", errorWord: "апельсин", hint: "Фрукты любят хвостик -ОВ.", explain: "Правильно: апельсинов." }
+        ]
+      }
     ]
   }
+];
+
+// ==========================================
+// 2. ЛОГИКА ИГРЫ И ПРОФИЛЬ
+// ==========================================
+const DB_KEY = 'coddy_oge_progress_v3';
+let user = JSON.parse(localStorage.getItem(DB_KEY)) || {
+  xp: 0, streak: 0, lastActive: null, crowns: {}, errorChest: [], bossDefeated: false
 };
 
-const app = document.getElementById('app');
-const helperText = document.getElementById('helperText');
-const topicSelect = document.getElementById('topicSelect');
+let currentTopic = null;
+let currentLevel = 1;
+let testQueue = [];
+let testIndex = 0;
+let testCorrect = 0;
+let testAttempts = 0;
+let isBossTest = false;
+let isChestTest = false;
+let wordErrorHandled = false;
 
-function loadStats() {
-  const saved = localStorage.getItem('rus_trainer_stats');
-  if (saved) { try { return JSON.parse(saved); } catch (e) { return { tests: 0, right: 0, wrong: 0 }; } }
-  return { tests: 0, right: 0, wrong: 0 };
-}
-function saveStats(stats) { localStorage.setItem('rus_trainer_stats', JSON.stringify(stats)); updateStatsUI(); }
-function updateStatsUI() {
-  const stats = loadStats();
-  document.getElementById('stat-tests').textContent = stats.tests;
-  document.getElementById('stat-right').textContent = stats.right;
-  document.getElementById('stat-wrong').textContent = stats.wrong;
-}
-window.resetProgress = () => {
-  if (confirm('Ты уверен, что хочешь сбросить всю статистику?')) {
-    localStorage.removeItem('rus_trainer_stats');
-    localStorage.removeItem('rus_trainer_topic');
-    state.topic = 'all'; topicSelect.value = 'all';
-    updateStatsUI(); say('Статистика сброшена.');
+function checkStreak() {
+  const today = new Date().toDateString();
+  const lastDate = user.lastActive ? new Date(user.lastActive).toDateString() : null;
+  if (lastDate !== today) {
+    const yesterday = new Date(); yesterday.setDate(yesterday.getDate() - 1);
+    user.streak = (lastDate === yesterday.toDateString()) ? user.streak + 1 : 1;
+    user.lastActive = new Date().toISOString();
+    saveUser();
   }
-};
-
-let state = {
-  mode: 'theory', topic: localStorage.getItem('rus_trainer_topic') || 'all',
-  queue: [], idx: 0, attempts: 0, right: 0, answered: false, lastUser: '', feedback: null
-};
-
-const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const normalize = (s) => String(s).toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9\s]/gi,' ').replace(/\s+/g,' ').trim();
-const isCorrect = (u, arr) => { const n = normalize(u); return arr.some(a => normalize(a) === n); };
-const isNear = (u, arr) => { const words = normalize(u).split(' ').filter(w => w.length > 2); if (words.length < 2) return false; const bank = normalize(arr.join(' ')); return words.filter(w => bank.includes(w)).length / words.length >= 0.5; };
-const shuffle = (a) => { for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
-const say = (t) => { helperText.innerHTML = t; };
-
-function getPool() { const pool = []; Object.keys(TOPICS).forEach(k => { if (state.topic === 'all' || state.topic === k) { TOPICS[k].cards.forEach(c => pool.push({ ...c, topicKey: k, topicTitle: TOPICS[k].title })); } }); return pool; }
-function initSelect() { const opts = ['<option value="all">Все темы</option>']; Object.entries(TOPICS).forEach(([k, t]) => opts.push(`<option value="${k}">${esc(t.title)}</option>`)); topicSelect.innerHTML = opts.join(''); topicSelect.value = state.topic; }
-
-function renderTheory() {
-  const keys = Object.keys(TOPICS).filter(k => state.topic === 'all' || state.topic === k);
-  say('📖 <b>Теория.</b> Прочитай, вникни в аналогии и обязательно ответь на вопрос в зеленом блоке.');
-  app.innerHTML = keys.map((k, i) => `<div class="card glass" style="animation-delay: ${i * 0.1}s"><h2>${esc(TOPICS[k].title)}</h2><div class="theory-content">${TOPICS[k].theory}</div></div>`).join('') + `<div class="card glass" style="animation-delay: ${keys.length * 0.1}s; text-align: center;"><p style="color: var(--text-muted); margin-bottom: 20px;">Теперь давай проверим это на практике.</p><button class="btn primary" onclick="setMode('learn')">Перейти к карточкам →</button></div>`;
 }
-function renderLearn() {
-  const pool = getPool();
-  say('🗂 <b>Карточки.</b> Вспомни правило (или аналогию), сформулируй ответ, затем нажми «Показать ответ».');
-  if (!pool.length) return app.innerHTML = '<div class="card glass"><p>В этой теме нет карточек.</p></div>';
-  app.innerHTML = pool.map((c, i) => `<div class="card glass flashcard" style="animation-delay: ${Math.min(i * 0.05, 0.5)}s"><span class="badge">${esc(c.topicTitle)}</span><p class="fc-question">${esc(c.q)}</p><div><button class="btn" onclick="toggleCard(${i})" id="btn-${i}">Показать ответ</button></div><div class="fc-answer" id="ans-${i}"><b>${esc(c.a[0])}</b><p style="color: var(--text-muted); font-size: 14px; margin-top: 8px;">${esc(c.explain || '')}</p></div></div>`).join('') + `<div class="card glass" style="text-align: center;"><p style="color: var(--text-muted); margin-bottom: 20px;">Готов проверить себя без подсказок?</p><button class="btn primary" onclick="setMode('test')">Пройти тест 🎯</button></div>`;
-}
-window.toggleCard = (i) => { const ans = document.getElementById(`ans-${i}`); const btn = document.getElementById(`btn-${i}`); const isHidden = !ans.classList.contains('show'); ans.classList.toggle('show', isHidden); if (isHidden) { btn.style.display = 'none'; ans.onclick = () => { ans.classList.remove('show'); btn.style.display = 'inline-flex'; }; } };
 
-function resetTest() { state.queue = []; state.idx = 0; state.attempts = 0; state.right = 0; state.answered = false; state.lastUser = ''; state.feedback = null; }
-function renderTest() {
-  const pool = getPool();
-  if (!pool.length) return app.innerHTML = '<div class="card glass"><p>Нет карточек для теста.</p></div>';
-  if (!state.queue.length) state.queue = shuffle(pool.map((_, i) => i));
-  if (state.idx >= state.queue.length) {
-    const total = state.queue.length; const percent = Math.round((state.right / total) * 100);
-    const stats = loadStats(); stats.tests += 1; stats.right += state.right; stats.wrong += (total - state.right); saveStats(stats);
-    say(`🎯 <b>Тест завершён!</b> Твой результат: ${state.right} из ${total}. ${percent === 100 ? 'Идеально!' : 'Прогресс сохранен.'}`);
-    app.innerHTML = `<div class="card glass" style="text-align: center; padding: 40px 20px;"><h2 style="font-size: 48px; margin: 0 0 10px;">${percent}%</h2><p style="color: var(--text-muted); font-size: 18px; margin-bottom: 30px;">Верно с первой попытки: <b>${state.right} из ${total}</b></p><div class="row" style="justify-content: center;"><button class="btn primary" onclick="resetTest(); renderTest();">Пройти ещё раз</button><button class="btn" onclick="setMode('theory')">К теории</button></div></div>`;
-    return;
+function saveUser() {
+  localStorage.setItem(DB_KEY, JSON.stringify(user));
+  updateUI();
+}
+
+function addXp(amount) {
+  user.xp += amount;
+  saveUser();
+}
+
+function updateUI() {
+  document.getElementById('ui-streak').textContent = user.streak;
+  document.getElementById('ui-xp').textContent = user.xp;
+  const chest = document.getElementById('chest-container');
+  if (user.errorChest.length > 0) {
+    chest.classList.remove('hidden');
+    document.getElementById('chest-count').textContent = user.errorChest.length;
+  } else {
+    chest.classList.add('hidden');
   }
-  const card = pool[state.queue[state.idx]]; const pct = Math.round((state.idx / state.queue.length) * 100); const fb = state.feedback; const shouldFocus = !state.answered && !fb;
-  app.innerHTML = `<div class="card glass" style="animation-delay: 0s"><div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;"><span class="badge">${esc(card.topicTitle)}</span><span style="font-size: 13px; color: var(--text-muted); font-weight: 500;">Вопрос ${state.idx + 1} из ${state.queue.length}</span></div><div class="progress-wrap"><div class="progress-bar"><div class="progress-fill" style="width: ${pct}%"></div></div></div><h2 style="font-size: 22px; margin-bottom: 24px;">${esc(card.q)}</h2><div class="input-wrapper"><input type="text" id="answerInput" placeholder="Напиши ответ…" value="${esc(state.lastUser)}" ${state.answered ? 'disabled' : ''} autocomplete="off" spellcheck="false"></div><div class="row" style="margin-top: 0;"><button class="btn primary" id="btnCheck" ${state.answered ? 'disabled' : ''}>Проверить</button><button class="btn" id="btnHint" ${state.answered ? 'disabled' : ''}>💡 Подсказка</button>${state.answered ? '<button class="btn primary" id="btnNext" style="margin-left: auto;">Дальше →</button>' : ''}</div>${fb ? `<div class="feedback ${fb.type}"><div class="fb-icon">${fb.type === 'ok' ? '✅' : fb.type === 'err' ? '❌' : '⚠️'}</div><div class="fb-text">${esc(fb.text)}</div></div>` : ''}</div>`;
-  const input = document.getElementById('answerInput'); const btnCheck = document.getElementById('btnCheck'); const btnHint = document.getElementById('btnHint'); const btnNext = document.getElementById('btnNext');
-  if (shouldFocus && window.innerWidth > 800) input.focus();
-  const handleCheck = () => {
-    const val = input.value; state.lastUser = val;
-    if (!normalize(val)) { state.feedback = { type: 'warn', text: 'Пока пусто. Напиши хотя бы одну мысль.' }; say('⚠️ Напиши ответ. Не бойся ошибиться.'); return renderTest(); }
-    state.attempts++;
-    if (isCorrect(val, card.a)) { state.answered = true; if (state.attempts === 1) state.right++; state.feedback = { type: 'ok', text: 'Верно! ' + (card.explain || '') }; say('✅ <b>Отлично!</b> ' + (card.explain || '')); }
-    else if (state.attempts === 1) { const near = isNear(val, card.a); state.feedback = { type: 'err', text: (near ? 'Ты близко. ' : 'Не совсем. ') + 'Подсказка: ' + (card.hint || 'Вспомни правило.') }; say(near ? '⚠️ Почти получилось! Уточни формулировку.' : '❌ Пока не то. Внимательно прочитай подсказку.'); }
-    else { state.answered = true; state.feedback = { type: 'err', text: 'Правильный ответ: ' + card.a[0] + '. ' + (card.explain || '') }; say('❌ Смотри правильный ответ. Нажми «Дальше».'); }
-    renderTest();
-  };
-  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (state.answered) btnNext?.click(); else handleCheck(); } });
-  btnCheck.addEventListener('click', handleCheck);
-  btnHint.addEventListener('click', () => { say('💡 <b>Подсказка:</b> ' + (card.hint || 'Вспомни правило.')); input.style.transform = 'translateX(5px)'; setTimeout(() => input.style.transform = 'translateX(-5px)', 50); setTimeout(() => input.style.transform = 'translateX(0)', 100); });
-  if (btnNext) { btnNext.addEventListener('click', () => { state.idx++; state.attempts = 0; state.answered = false; state.lastUser = ''; state.feedback = null; renderTest(); }); }
+  renderPath();
 }
-function setMode(mode) {
-  state.mode = mode; document.querySelectorAll('.segmented-control button').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
-  if (mode === 'theory') renderTheory(); else if (mode === 'learn') renderLearn(); else { if (state.idx >= state.queue.length || state.queue.length === 0) resetTest(); renderTest(); }
-}
-document.querySelectorAll('.segmented-control button').forEach(b => { b.addEventListener('click', () => setMode(b.dataset.mode)); });
-topicSelect.addEventListener('change', () => { state.topic = topicSelect.value; localStorage.setItem('rus_trainer_topic', state.topic); resetTest(); if (state.mode === 'theory') renderTheory(); else if (state.mode === 'learn') renderLearn(); else renderTest(); });
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed', err)); });
-}
-initSelect(); updateStatsUI(); setMode('theory');
-</script>
-</body>
-</html>
+function renderPath() {
+  const container = document.getElementById('path-nodes');
+  container.innerHTML = '';
+  let globalTopicIndex = 0, prevTopicId = null;
+
+  SECTIONS.forEach((section) => {
+    container.insertAdjacentHTML('beforeend', `<div class="section-header">${section.title}</div>`);
+    section.topics.forEach((topic) => {
+      const crowns = user.crowns[topic.id] || 0;
+      const isMaxed = crowns >= 3;
+      const isUnlocked = globalTopicIndex === 0 || (user.crowns[prevTopicId] || 0) >= 1;
+      let nodeClass = isMaxed ? 'completed' : isUnlocked ? 'active' : 'locked';
+      
+      let iconHTML = topic.icon;
+      if (isMaxed) iconHTML = `<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      else if (!isUnlocked) iconHTML = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#8e8e93" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
+      const crownBadge = crowns > 0 ? `<div class="crowns-badge">👑 ${crowns}</div>` : '';
+
+      container.insertAdjacentHTML('beforeend', `
+        <div class="path-node ${nodeClass}">
+          <div class="node-wrapper" onclick="${isUnlocked ? `openTopic('${topic.id}')` : ''}">
+            ${crownBadge}<div class="node-circle">${iconHTML}</div>
+          </div>
+          <div class="node-title">${topic.title}</div>
+        </div>
+      `);
+      prevTopicId = topic.id; globalTopicIndex++
